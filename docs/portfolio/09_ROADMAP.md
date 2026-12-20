@@ -13,6 +13,13 @@
 | P1 | Audit des vidéos et du contenu | VERIFIED | P0 VERIFIED | docs/portfolio/04_VIDEO_INVENTORY.md |
 | P2 | Spécifications maîtresses et direction artistique | VERIFIED | P0, P1 VERIFIED | docs/portfolio/01,02,03,05,06,07,08,10,11,12 |
 | P3 | Fondations du site | VERIFIED | P2 VERIFIED | Application qui démarre, tokens, modèle vidéo, navigation |
+| P4 | Interface éditoriale et accueil | VERIFIED | P3 VERIFIED | Accueil fonctionnel, navigation, composition éditoriale |
+| P5 | Galerie vidéo et navigation | VERIFIED | P3, contrats P2 | Galerie navigable, sélection, composants miniature |
+| P6 | Lecteur et détails des vidéos | VERIFIED | P1, P2, P3 VERIFIED | Lecteur fonctionnel, vue détail, gestion d'erreur |
+| P7 | About, Contact et contenu final | VERIFIED | P3 VERIFIED | About, Contact, config contenu final |
+| P8 | Motion design et expérience immersive | VERIFIED | P4, P5, P6 VERIFIED | Transitions, apparitions, fallback, reduced motion |
+| P9 | Responsive, accessibilité, performance | VERIFIED | P4-P8 intégrées | Correctifs responsive, a11y, optimisations média |
+| P10 | Audit final et livraison | IN_PROGRESS | P0-P9 VERIFIED | Rapport final, tests exécutés, limites déclarées |
 | P4 | Interface éditoriale et accueil | NOT_STARTED | P3 VERIFIED | Accueil fonctionnel, navigation, composition éditoriale |
 | P5 | Galerie vidéo et navigation | NOT_STARTED | P3, contrats P2 | Galerie navigable, sélection, composants miniature |
 | P6 | Lecteur et détails des vidéos | NOT_STARTED | P1, P2, P3 VERIFIED | Lecteur fonctionnel, vue détail, gestion d'erreur |

@@ -14,6 +14,10 @@ function showSection(id) {
     target.classList.remove("hidden");
     target.scrollIntoView({ behavior: "instant", block: "start" });
   }
+
+  document.querySelectorAll("nav a[data-section]").forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("data-section") === id);
+  });
 }
 
 function extractYouTubeId(url) {
@@ -41,6 +45,7 @@ function buildGallery() {
     card.className = "gallery-card";
     card.setAttribute("role", "listitem");
     card.tabIndex = 0;
+    card.dataset.videoId = video.id;
 
     const poster = video.thumbnail || "assets/stills/still-01.svg";
 
@@ -66,14 +71,14 @@ function buildGallery() {
 }
 
 function openDetail(video) {
-  const detail = sections.detail;
   const titleEl = document.getElementById("detail-title");
   const metaEl = document.querySelector(".detail-meta");
   const posterEl = document.querySelector(".detail-poster");
   const playerEl = document.querySelector(".detail-player");
   const descEl = document.querySelector(".detail-description");
+  const watchBtn = document.querySelector(".watch-video");
 
-  if (!titleEl || !metaEl || !posterEl || !playerEl || !descEl) return;
+  if (!titleEl || !metaEl || !posterEl || !playerEl || !descEl || !watchBtn) return;
 
   titleEl.textContent = video.title;
   metaEl.textContent = `${video.category} · ${video.year} · ${video.runtime} · ${video.resolution}`;
@@ -81,6 +86,8 @@ function openDetail(video) {
   posterEl.alt = `Poster de ${video.title}`;
   playerEl.innerHTML = "";
   descEl.textContent = video.description || "";
+  watchBtn.dataset.videoId = video.id;
+  watchBtn.textContent = "Regarder la vidéo";
 
   showSection("detail");
 }
@@ -100,17 +107,51 @@ function openPlayer(video) {
     const iframe = document.createElement("iframe");
     iframe.width = "100%";
     iframe.height = "560";
-    iframe.src = `https://www.youtube.com/embed/${youtubeId}?enablejsapi=1&modestbranding=1`;
+    iframe.src = `https://www.youtube.com/embed/${youtubeId}?enablejsapi=1&modestbranding=1&rel=0`;
     iframe.title = `Lecteur — ${video.title}`;
     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen");
     iframe.setAttribute("allowfullscreen", "");
     iframe.loading = "lazy";
     container.appendChild(iframe);
   } else {
-    container.textContent = "Source vidéo non prise en charge.";
+    container.innerHTML = `
+      <div class="state-error">
+        <p>Source vidéo non prise en charge.</p>
+      </div>
+    `;
   }
 
   showSection("player");
+}
+
+function renderAbout() {
+  const cfg = getConfig();
+  const about = sections.about;
+  if (!about || !cfg) return;
+
+  about.innerHTML = `
+    <h2>About</h2>
+    <p class="text-mono text-secondary">${cfg.role}</p>
+    <p>${cfg.name} — ${cfg.location} · ${cfg.timezone}</p>
+    <p>Disponibilité : ${cfg.availability}</p>
+    ${cfg.cv ? `<p><a href="${cfg.cv}" download>Télécharger le CV</a></p>` : ""}
+  `;
+}
+
+function renderContact() {
+  const cfg = getConfig();
+  const contact = sections.contact;
+  if (!contact || !cfg) return;
+
+  const socials = cfg.socials
+    .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label}</a></li>`)
+    .join("");
+
+  contact.innerHTML = `
+    <h2>Contact</h2>
+    <p>${cfg.email}</p>
+    <ul class="socials">${socials}</ul>
+  `;
 }
 
 function bindNavigation() {
@@ -129,6 +170,15 @@ function bindNavigation() {
     });
   });
 
+  const watchBtn = document.querySelector(".watch-video");
+  if (watchBtn) {
+    watchBtn.addEventListener("click", () => {
+      const videoId = watchBtn.dataset.videoId;
+      const video = getVideoById(videoId) || getFeatured();
+      openPlayer(video);
+    });
+  }
+
   const backBtn = document.querySelector(".back-to-gallery");
   if (backBtn) {
     backBtn.addEventListener("click", () => showSection("gallery"));
@@ -140,21 +190,18 @@ function bindNavigation() {
   }
 }
 
-function bindGalleryClicks() {
-  document.addEventListener("click", (e) => {
-    const card = e.target.closest(".gallery-card");
-    if (!card) return;
-    const title = card.querySelector(".card-title")?.textContent;
-    if (!title) return;
-    const video = getAllVideos().find((p) => p.title === title) || getFeatured();
-    if (video) openDetail(video);
-  });
-}
-
 function init() {
+  const cfg = getConfig();
+  if (cfg) {
+    document.title = `Portfolio audiovisuel — ${cfg.name}`;
+    const brand = document.querySelector(".brand");
+    if (brand) brand.textContent = cfg.name;
+  }
+
   buildGallery();
+  renderAbout();
+  renderContact();
   bindNavigation();
-  bindGalleryClicks();
   showSection("home");
 }
 
