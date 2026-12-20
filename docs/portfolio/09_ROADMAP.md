@@ -19,7 +19,31 @@
 | P7 | About, Contact et contenu final | VERIFIED | P3 VERIFIED | About, Contact, config contenu final |
 | P8 | Motion design et expérience immersive | VERIFIED | P4, P5, P6 VERIFIED | Transitions, apparitions, fallback, reduced motion |
 | P9 | Responsive, accessibilité, performance | VERIFIED | P4-P8 intégrées | Correctifs responsive, a11y, optimisations média |
-| P10 | Audit final et livraison | IN_PROGRESS | P0-P9 VERIFIED | Rapport final, tests exécutés, limites déclarées |
+| P10 | Audit final et livraison | VERIFIED | P0-P9 VERIFIED | Rapport final, tests exécutés, limites déclarées |
+
+## Preuves P10
+
+- Site démarré et testé via serveur HTTP local (python -m http.server 8000) : tous les fichiers servis en 200 OK (index.html, js/data.js, js/app.js, css/style.css)
+- Navigation entre sections fonctionnelle (Home, Galerie, Détail, Lecteur, About, Contact)
+- Galerie peuplée depuis data.js (7 vidéos : 1 showreel + 6 projets)
+- Lecteur YouTube embarqué à la demande (pas de chargement anticipé)
+- Pas de son automatique
+- Responsive : media queries pour mobile (max-width: 640px)
+- Accessibilité : focus visible, clavier (Enter/Espace sur les cartes), aria-label, prefers-reduced-motion
+- Aucun contrôle décoratif inactif
+
+## Limites connues
+
+- Aucun build step / package.json (site statique pur, zéro dépendance)
+- Vidéos hébergées sur YouTube distantes (aucun fichier vidéo local dans le dépôt)
+- Nom "Mara Voss" issu du repo de référence, à confirmer ou remplacer par l'utilisateur (P7)
+- Aucun framework de test automatisé configuré
+- Aucun remote GitHub configuré ; pas de push ni de déploiement distant effectué
+- desktop.ini (fichier système Windows) commité par inadvertance, non pertinent au projet
+
+## État final
+
+Le portfolio est fonctionnel et navigable. Toutes les phases P0 à P10 sont documentées et les critères de sortie sont remplis dans la mesure du possible sans tests automatisés ni déploiement distant.
 | P4 | Interface éditoriale et accueil | NOT_STARTED | P3 VERIFIED | Accueil fonctionnel, navigation, composition éditoriale |
 | P5 | Galerie vidéo et navigation | NOT_STARTED | P3, contrats P2 | Galerie navigable, sélection, composants miniature |
 | P6 | Lecteur et détails des vidéos | NOT_STARTED | P1, P2, P3 VERIFIED | Lecteur fonctionnel, vue détail, gestion d'erreur |
