@@ -1,0 +1,667 @@
+ROADMAP — PORTFOLIO AUDIOVISUEL DU CRÉATEUR
+Version : 2.0
+Document compagnon de AGENTS.md
+Statut global initial : NOT_STARTED
+
+======================================================================
+0. AUTORITÉ ET PÉRIMÈTRE
+======================================================================
+
+Cette roadmap décrit la réalisation d'un portfolio personnel dont le
+contenu principal est constitué des vidéos créées par l'utilisateur.
+
+AGENTS.md reste le contrat directeur. Cette roadmap le rend exécutable :
+elle précise l'ordre des phases, leurs livrables, leurs dépendances et
+leurs critères de sortie.
+
+En cas de divergence :
+1. La demande explicite la plus récente de l'utilisateur prévaut.
+2. AGENTS.md définit le produit et les règles permanentes.
+3. Cette roadmap organise l'exécution sans élargir le périmètre.
+4. Les documents de docs/portfolio détaillent les décisions validées.
+5. Les missions des agents déclinent ces décisions à leur niveau.
+
+PÉRIMÈTRE ACTUEL — INCLUS
+- Accueil mettant en valeur l'univers audiovisuel du créateur.
+- Sélection éditoriale de vidéos.
+- Galerie / archive des vidéos.
+- Lecteur vidéo réellement fonctionnel.
+- Pages, panneaux ou vues de détail des vidéos lorsque pertinents.
+- Présentation personnelle courte.
+- Contact et liens sociaux réellement fournis.
+- Expérience desktop, tablette et mobile.
+- Direction artistique originale inspirée des principes de Griflan Labs,
+  José Sentís et Eugene Tykva, sans copie de leur code ou de leurs assets.
+
+HORS PÉRIMÈTRE ACTUEL — EXCLUS
+- Portfolio d'électronique, d'ingénierie ou de systèmes embarqués.
+- Présentation des projets ESP32, CNN, robotique, sonomètre, STM32,
+  robot déposeur de colle ou autres projets techniques.
+- Sections Code, Engineering, Lab ou équivalentes.
+- Démonstrations techniques sans rapport avec la présentation des vidéos.
+
+Une évolution future pourra éventuellement accueillir des projets de code,
+mais aucune interface ni aucun contenu relatif à ces projets ne doit être
+construit dans la version actuelle sans nouvelle demande explicite.
+
+PRINCIPE CENTRAL
+Le site est une vitrine de vidéos. La composition, les animations, la
+navigation, les performances et les décisions techniques doivent servir
+la découverte et le visionnage des réalisations audiovisuelles.
+
+======================================================================
+1. ÉTAT INITIAL ET HYPOTHÈSES
+======================================================================
+
+Selon le constat transmis avec la demande de mise à jour :
+- aucun code applicatif n'est présent dans le dossier du projet ;
+- aucun asset n'est présent ;
+- aucun package.json n'est présent ;
+- aucune stack ne peut donc être considérée comme confirmée ;
+- la roadmap précédente contenait six projets techniques sans rapport
+  avec le périmètre vidéo et doit être remplacée par ce document.
+
+Ces éléments sont des informations de départ à confirmer lors de la
+PHASE 0 dans le dépôt réel. Ne pas les traiter comme un audit déjà réalisé.
+
+Conséquences :
+- ne pas supposer React, Vite, Next.js, Three.js ou une autre stack ;
+- ne pas inventer de vidéos, miniatures, titres, crédits ou descriptions ;
+- ne pas créer une galerie remplie de fausses réalisations ;
+- utiliser uniquement des placeholders clairement identifiés pendant
+  le développement, puis les retirer ou les remplacer avant publication ;
+- ne pas choisir d'hébergeur, de CDN ou de service payant sans audit et,
+  si nécessaire, sans autorisation de l'utilisateur.
+
+======================================================================
+2. RÈGLES DE PILOTAGE
+======================================================================
+
+RÔLE DE L'AGENT PRINCIPAL
+L'agent principal est le cerveau du projet. Il doit :
+- auditer l'existant et les médias autorisés ;
+- prendre les décisions de conception et d'architecture ;
+- maintenir la documentation maîtresse ;
+- définir des contrats précis entre composants ;
+- créer des missions fermées pour les agents secondaires ;
+- gérer les dépendances et l'ordre d'exécution ;
+- intégrer, tester et auditer les changements ;
+- mettre à jour les statuts de cette roadmap.
+
+RÔLE DES AGENTS SECONDAIRES
+Les agents secondaires sont des exécutants spécialisés. Ils peuvent
+analyser et résoudre les difficultés d'implémentation dans leur mission,
+mais ne peuvent pas modifier le périmètre produit, la direction artistique,
+les contrats partagés ou l'architecture générale de leur propre initiative.
+
+DÉLÉGATION
+Une mission confiée à un agent doit préciser au minimum :
+- identifiant et phase ;
+- objectif mesurable ;
+- documents à lire ;
+- fichiers qu'il peut modifier ;
+- fichiers qu'il ne peut pas modifier ;
+- interfaces et contrats à respecter ;
+- comportements attendus ;
+- tests à exécuter ;
+- critères d'acceptation ;
+- format du compte rendu.
+
+Ne pas faire travailler deux agents simultanément sur les mêmes fichiers.
+Ne paralléliser que les tâches indépendantes dont les interfaces ont été
+préalablement définies par l'agent principal.
+
+VALIDATION
+Une phase n'est pas terminée parce que le code a été écrit. Elle passe à
+VERIFIED uniquement après contrôle de ses livrables et critères de sortie.
+Les tests non exécutés doivent être signalés comme non exécutés.
+Aucun succès ne doit être déclaré sans preuve observable.
+
+OPÉRATIONS À AUTORISATION HUMAINE
+Demander une autorisation avant toute opération destructive ou difficile
+à inverser, publication externe, transfert de médias vers un service tiers,
+souscription payante, achat, ou action affectant des comptes externes.
+Les choix techniques réversibles et les changements locaux non destructifs
+peuvent être décidés par l'agent principal.
+
+======================================================================
+3. STATUTS ET SUIVI
+======================================================================
+
+Statuts autorisés :
+- NOT_STARTED : la phase n'a pas commencé.
+- IN_PROGRESS : les travaux sont en cours.
+- BLOCKED : une dépendance ou une information indispensable empêche
+  temporairement la progression.
+- VERIFIED : livrables et critères de sortie contrôlés.
+
+Règles :
+- Ne pas passer directement de NOT_STARTED à VERIFIED sans exécution.
+- Toute phase BLOCKED doit indiquer la cause, l'impact et l'action
+  nécessaire pour la débloquer.
+- Une correction après vérification peut faire repasser une phase à
+  IN_PROGRESS si elle invalide ses critères d'acceptation.
+- Conserver les preuves : commandes lancées, tests, résultats, captures
+  pertinentes, fichiers modifiés et commit associé si disponible.
+
+ÉTAT INITIAL DES PHASES
+P0  Audit du dépôt                         NOT_STARTED
+P1  Audit des vidéos et du contenu         NOT_STARTED
+P2  Spécifications maîtresses              NOT_STARTED
+P3  Fondations du site                     NOT_STARTED
+P4  Interface éditoriale et accueil        NOT_STARTED
+P5  Galerie vidéo et navigation            NOT_STARTED
+P6  Lecteur et détails des vidéos          NOT_STARTED
+P7  About, Contact et contenu final        NOT_STARTED
+P8  Motion design et expérience immersive  NOT_STARTED
+P9  Responsive, accessibilité, performance NOT_STARTED
+P10 Audit final et livraison               NOT_STARTED
+
+Statut global : NOT_STARTED
+Le statut global ne passe à VERIFIED qu'après la clôture de P10.
+
+======================================================================
+4. ROADMAP DÉTAILLÉE
+======================================================================
+
+-----------------------------------------------------------------------
+PHASE 0 — AUDIT DU DÉPÔT
+Statut : NOT_STARTED
+Dépendances : aucune
+Objectif : connaître l'état réel du dépôt avant toute modification.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Lire AGENTS.md et tous les documents de projet existants.
+2. Vérifier la branche Git, le HEAD, les changements non commités et
+   l'historique utile.
+3. Inventorier les fichiers, dossiers, assets et éventuels médias.
+4. Détecter le framework, le langage, le gestionnaire de paquets et les
+   scripts réellement présents.
+5. Relever les commandes de démarrage, de test, de lint et de build,
+   si elles existent.
+6. Identifier les contraintes de déploiement connues.
+7. Évaluer les risques, les manques et les éléments qui ne doivent pas
+   être modifiés.
+8. Confirmer ou corriger le constat initial de la section 1.
+
+Livrable : docs/portfolio/00_AUDIT.md
+
+Critères de sortie :
+- l'état réel du dépôt est documenté ;
+- les commandes disponibles sont vérifiées ou indiquées comme absentes ;
+- les médias et assets présents sont inventoriés sans déplacement ;
+- les contraintes et risques sont listés ;
+- aucune modification destructive n'a été effectuée.
+
+Interdictions :
+- ne pas installer de dépendances avant d'avoir identifié la stack ;
+- ne pas écraser de fichiers existants ;
+- ne pas lancer de refonte ou de génération de projet avant la fin de
+  l'audit.
+
+-----------------------------------------------------------------------
+PHASE 1 — AUDIT DES VIDÉOS ET DU CONTENU
+Statut : NOT_STARTED
+Dépendances : P0 VERIFIED
+Objectif : déterminer quels contenus réels peuvent alimenter le site.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Inventorier uniquement les médias présents dans le dépôt ou dans les
+   emplacements explicitement autorisés par l'utilisateur.
+2. Relever pour chaque fichier les informations disponibles : nom,
+   format, taille, dimensions, ratio, durée et source.
+3. Identifier les miniatures, posters, sous-titres et éventuelles bandes
+   démo / showreels.
+4. Distinguer les contenus publiables, les brouillons et les informations
+   inconnues.
+5. Repérer les besoins de création de miniatures ou de variantes média.
+6. Identifier les éventuels problèmes de droits, crédits ou provenance.
+7. Proposer une organisation des médias sans déplacer ni modifier les
+   originaux.
+
+Livrables :
+- docs/portfolio/04_VIDEO_INVENTORY.md
+- liste des informations indispensables manquantes, si nécessaire.
+
+Critères de sortie :
+- chaque média connu possède une entrée d'inventaire ;
+- les informations inconnues sont explicitement signalées ;
+- aucun titre, crédit, résultat ou droit d'utilisation n'est inventé ;
+- les médias pouvant être publiés sont distingués des médias à confirmer ;
+- aucune conversion ou compression des originaux n'a été réalisée.
+
+Si aucun média n'est présent :
+- enregistrer explicitement l'absence de vidéos ;
+- préparer un modèle de contenu et une structure de galerie vide ;
+- ne pas fabriquer de fausses vidéos pour simuler un portfolio rempli ;
+- poursuivre les spécifications et les fondations sans prétendre que le
+  contenu final est disponible.
+
+-----------------------------------------------------------------------
+PHASE 2 — SPÉCIFICATIONS MAÎTRESSES ET DIRECTION ARTISTIQUE
+Statut : NOT_STARTED
+Dépendances : P0 VERIFIED et P1 VERIFIED
+Objectif : fixer les décisions avant toute implémentation substantielle.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Traduire les références Griflan Labs, José Sentís et Eugene Tykva en
+   principes de conception adaptés à une vitrine audiovisuelle.
+2. Définir le parcours principal : arrivée, découverte, sélection,
+   lecture, retour à la galerie et contact.
+3. Définir les pages, sections, modes de navigation et états vides.
+4. Définir les règles de composition des posters et des aperçus vidéo.
+5. Définir le comportement du lecteur selon les sources réellement
+   retenues ou envisagées.
+6. Définir les tokens de design : couleurs, typographies, espacements,
+   ratios, bordures et règles de mouvement.
+7. Définir le modèle de contenu des vidéos.
+8. Choisir la stratégie média en fonction du dépôt et du déploiement.
+9. Définir la stack à partir de l'audit, et non d'une préférence
+   arbitraire.
+10. Définir les contrats des composants et les interfaces entre agents.
+11. Définir les scénarios d'acceptation et les contraintes responsive.
+12. Définir quels effets immersifs sont utiles et lesquels sont exclus.
+
+Livrables :
+- docs/portfolio/01_MASTER_BRIEF.md
+- docs/portfolio/02_VISUAL_DIRECTION.md
+- docs/portfolio/03_INFORMATION_ARCHITECTURE.md
+- docs/portfolio/05_CONTENT_MODEL.md
+- docs/portfolio/06_MEDIA_PIPELINE.md
+- docs/portfolio/07_TECHNICAL_ARCHITECTURE.md
+- docs/portfolio/08_COMPONENT_CONTRACTS.md
+- docs/portfolio/10_ACCEPTANCE_TESTS.md
+- docs/portfolio/11_DECISIONS_LOG.md
+- missions initiales dans docs/portfolio/12_AGENT_TASKS.md
+
+Critères de sortie :
+- les documents ne se contredisent pas ;
+- les vidéos restent le contenu central ;
+- aucune section technique hors périmètre n'est prévue ;
+- les choix de stack et de média sont justifiés par l'audit ;
+- chaque composant partagé possède un contrat suffisamment précis ;
+- les tâches parallélisables et leurs dépendances sont identifiées ;
+- les agents secondaires n'ont pas à décider de la direction du produit.
+
+GATE OBLIGATOIRE : aucun agent ne commence une implémentation parallèle
+sur une interface partagée avant validation de ses contrats par l'agent
+principal.
+
+-----------------------------------------------------------------------
+PHASE 3 — FONDATIONS DU SITE
+Statut : NOT_STARTED
+Dépendances : P2 VERIFIED
+Objectif : construire une base stable, testable et navigable.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Créer ou adapter la structure de l'application conformément à l'audit.
+2. Configurer les scripts et dépendances nécessaires, sans surcharger
+   inutilement la stack.
+3. Mettre en place les tokens de design et les polices choisies.
+4. Créer le modèle typé des vidéos et les données de démonstration
+   strictement identifiées comme provisoires.
+5. Mettre en place les composants structurels partagés.
+6. Définir le système de navigation et les routes/vues nécessaires.
+7. Créer la configuration éditable des informations personnelles et liens.
+8. Préparer les états de chargement, erreur et absence de contenu.
+
+Livrables :
+- application qui démarre ;
+- architecture de dossiers conforme à la documentation ;
+- tokens et composants fondamentaux ;
+- modèle vidéo typé ;
+- navigation structurelle.
+
+Critères de sortie :
+- démarrage et build disponibles réussissent, si configurés ;
+- le modèle de données respecte le contrat ;
+- les erreurs TypeScript/lint introduites par la phase sont corrigées ;
+- les composants structurels ne contiennent pas de contenu personnel inventé.
+
+-----------------------------------------------------------------------
+PHASE 4 — INTERFACE ÉDITORIALE ET ACCUEIL
+Statut : NOT_STARTED
+Dépendances : P3 VERIFIED
+Objectif : créer une première expérience visuelle cohérente.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Construire l'accueil et sa hiérarchie visuelle.
+2. Présenter l'identité du créateur uniquement à partir d'informations
+   fournies ou configurables.
+3. Mettre en avant une vidéo, un showreel ou une sélection si un média
+   approprié et vérifié existe.
+4. Définir la composition éditoriale des posters et des titres.
+5. Ajouter un accès clair à la galerie complète.
+6. Construire header, navigation et footer selon les spécifications.
+7. Vérifier que les éléments principaux restent lisibles sans animation.
+
+Livrables :
+- accueil fonctionnel ;
+- composants de navigation ;
+- composition éditoriale validée visuellement.
+
+Critères de sortie :
+- l'accueil explique immédiatement qu'il s'agit d'une vitrine vidéo ;
+- les médias affichés sont réels ou des placeholders explicitement
+  provisoires ;
+- les liens et commandes visibles fonctionnent ;
+- le visiteur peut rejoindre la galerie sans interaction ambiguë.
+
+-----------------------------------------------------------------------
+PHASE 5 — GALERIE VIDÉO ET NAVIGATION
+Statut : NOT_STARTED
+Dépendances : P3 VERIFIED et contrats de P2 VERIFIED ; P4 recommandé
+Objectif : rendre les vidéos faciles à découvrir et à sélectionner.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Construire la galerie selon la direction validée : grille éditoriale,
+   ruban horizontal ou autre composition spécifiée.
+2. Afficher des miniatures réelles et leurs métadonnées vérifiées.
+3. Définir l'état sélectionné et son retour visuel.
+4. Ajouter les contrôles précédent/suivant si utiles.
+5. Implémenter scroll, drag ou navigation par index uniquement si prévus
+   dans les contrats.
+6. Ajouter les catégories/filtres seulement si le volume de contenus le
+   justifie.
+7. Gérer les états vide, chargement, indisponibilité et erreur.
+8. Assurer une alternative aux interactions hover et drag.
+
+Livrables :
+- galerie navigable ;
+- sélection de vidéo ;
+- composants de miniature ;
+- tests des interactions principales.
+
+Critères de sortie :
+- chaque vidéo publiée est accessible depuis la galerie ;
+- aucune carte ne pointe vers une source inexistante ;
+- l'ordre éditorial peut être modifié dans les données ;
+- les interactions restent utilisables au clavier et au tactile ;
+- le scroll de page n'est pas capturé de manière abusive.
+
+-----------------------------------------------------------------------
+PHASE 6 — LECTEUR ET DÉTAILS DES VIDÉOS
+Statut : NOT_STARTED
+Dépendances : P1 VERIFIED, P2 VERIFIED, P3 VERIFIED
+Objectif : assurer une lecture fiable et agréable.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Connecter les sources vidéo validées.
+2. Construire le lecteur adapté à chaque type de source.
+3. Ajouter lecture/pause, volume/mute, progression et plein écran lorsque
+   la source le permet.
+4. Afficher les états de chargement, erreur et indisponibilité.
+5. Gérer le ratio et éviter les changements brusques de layout.
+6. Permettre le retour clair à la galerie.
+7. Ajouter les informations de détail vérifiées : titre, description,
+   date, catégorie, crédits, rôle et liens, selon leur disponibilité.
+8. Arrêter et libérer les aperçus lorsqu'ils ne sont plus visibles.
+9. Vérifier les comportements mobile et desktop.
+
+Livrables :
+- lecteur fonctionnel ;
+- vue ou page de détail ;
+- gestion d'erreur ;
+- tests du parcours de lecture.
+
+Critères de sortie :
+- lecture et pause fonctionnent sur les sources testées ;
+- les contrôles affichés sont réellement opérationnels ;
+- aucun son ne démarre sans action explicite ;
+- une vidéo ne charge pas intégralement avant d'être demandée ;
+- le visiteur peut fermer/revenir sans perdre la navigation ;
+- les sources incompatibles sont signalées proprement.
+
+-----------------------------------------------------------------------
+PHASE 7 — ABOUT, CONTACT ET CONTENU FINAL
+Statut : NOT_STARTED
+Dépendances : P3 VERIFIED ; intégration visuelle après P4
+Objectif : apporter le contexte personnel sans détourner l'attention
+                  des réalisations vidéo.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Construire une présentation personnelle courte.
+2. Intégrer le texte fourni ou confirmé par l'utilisateur.
+3. Ajouter les coordonnées et réseaux réellement fournis.
+4. Vérifier chaque lien externe.
+5. Centraliser les contenus pour permettre leur modification facile.
+6. Retirer les placeholders non destinés à la publication.
+
+Livrables :
+- section About ;
+- section Contact ;
+- configuration du contenu final.
+
+Critères de sortie :
+- aucune biographie, adresse, disponibilité ou URL n'est inventée ;
+- les liens de contact fonctionnent ;
+- About et Contact restent secondaires dans la hiérarchie ;
+- aucun contenu technique hors périmètre n'a été ajouté.
+
+-----------------------------------------------------------------------
+PHASE 8 — MOTION DESIGN ET EXPÉRIENCE IMMERSIVE
+Statut : NOT_STARTED
+Dépendances : P4, P5 et P6 VERIFIED pour les zones concernées
+Objectif : donner une identité distinctive sans nuire au visionnage.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Ajouter les transitions de navigation définies dans la direction
+   artistique.
+2. Travailler les apparitions, déplacements et micro-interactions.
+3. Animer les changements de sélection de la galerie.
+4. Ajouter les aperçus au survol uniquement sur les appareils adaptés.
+5. Étudier une scène immersive ou une mise en perspective si elle apporte
+   une valeur réelle à l'exploration des vidéos.
+6. Si Three.js est retenu, isoler la scène du lecteur et des données,
+   prévoir un fallback et nettoyer les ressources GPU.
+7. Synchroniser les animations sans dupliquer les systèmes de contrôle.
+8. Respecter prefers-reduced-motion.
+
+Livrables :
+- animations et transitions ;
+- expérience immersive éventuelle ;
+- fallback et comportement réduit.
+
+Critères de sortie :
+- chaque animation sert la hiérarchie, la découverte ou le feedback ;
+- aucune animation ne bloque l'accès ou la lecture d'une vidéo ;
+- le site demeure utilisable sans 3D ;
+- aucune fuite de ressources ou listener liée aux animations n'est
+  identifiée lors des tests réalisés ;
+- la réduction du mouvement fonctionne.
+
+RÈGLE : cette phase ne doit pas retarder la réalisation du lecteur ni
+conditionner la galerie à une technologie 3D.
+
+-----------------------------------------------------------------------
+PHASE 9 — RESPONSIVE, ACCESSIBILITÉ ET PERFORMANCE
+Statut : NOT_STARTED
+Dépendances : P4 à P8 intégrées ; les correctifs peuvent être répartis
+              par composant avec contrats stables.
+Objectif : rendre l'expérience robuste sur les appareils ciblés.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Vérifier desktop, tablette et mobile à des tailles représentatives.
+2. Adapter la galerie au tactile ; ne pas simplement réduire le desktop.
+3. Vérifier lecture, commandes et plein écran selon les appareils.
+4. Optimiser miniatures et posters.
+5. Charger vidéos et lecteurs tiers à la demande.
+6. Limiter les aperçus simultanés et les ressources lourdes.
+7. Vérifier navigation clavier, focus, contrastes et noms accessibles.
+8. Vérifier textes alternatifs et sous-titres disponibles.
+9. Vérifier prefers-reduced-motion et absence de son automatique.
+10. Vérifier les états réseau lent, média invalide et chargement.
+11. Mesurer les performances avec les outils disponibles et documenter
+    les conditions des mesures.
+
+Livrables :
+- correctifs responsive ;
+- améliorations d'accessibilité ;
+- optimisations média ;
+- rapport des tests multi-appareils.
+
+Critères de sortie :
+- le contenu vidéo reste découvrable sur mobile ;
+- la lecture est utilisable avec les contrôles adaptés ;
+- aucune fonction essentielle n'exige un hover ;
+- le chargement initial ne télécharge pas toute la médiathèque ;
+- les anomalies bloquantes identifiées sont corrigées ;
+- les limites propres aux navigateurs/appareils sont documentées.
+
+-----------------------------------------------------------------------
+PHASE 10 — AUDIT FINAL ET LIVRAISON
+Statut : NOT_STARTED
+Dépendances : P0 à P9 VERIFIED, ou limites explicitement justifiées
+Objectif : vérifier la version livrable et rendre compte de son état réel.
+-----------------------------------------------------------------------
+
+Travaux :
+1. Exécuter le build de production.
+2. Exécuter TypeScript, lint et tests configurés.
+3. Tester le parcours complet : accueil, galerie, sélection, lecture,
+   fermeture/retour, About et Contact.
+4. Tester les médias et les erreurs de sources.
+5. Tester responsive et interactions tactiles.
+6. Vérifier clavier, focus, reduced motion et audio.
+7. Inspecter les erreurs console et réseau.
+8. Examiner les liens et les informations publiées.
+9. Réaliser une revue visuelle des pages aux tailles ciblées.
+10. Examiner les changements Git et rechercher les régressions.
+11. Corriger les défauts bloquants et relancer les tests concernés.
+12. Mettre à jour la documentation et les statuts de phase.
+
+Livrables :
+- rapport final dans docs/portfolio/ ;
+- liste des tests exécutés et résultats ;
+- liste des limites restantes ;
+- état des changements Git et du build.
+
+Critères de sortie :
+- le build de production réussit, si le projet fournit un build ;
+- les tests annoncés comme réussis ont réellement été exécutés ;
+- le parcours essentiel a été testé ;
+- aucune donnée fictive ne reste présentée comme réelle ;
+- aucun défaut bloquant connu n'est masqué ;
+- les limitations et tests non exécutés sont déclarés ;
+- le rapport permet de distinguer clairement vérification réelle et
+  appréciation subjective.
+
+======================================================================
+5. ORDRE DE DÉPENDANCE ET PARALLÉLISATION
+======================================================================
+
+Séquence principale :
+P0 -> P1 -> P2 -> P3 -> P4/P5/P6/P7 -> P8 -> P9 -> P10
+
+Précisions :
+- P1 dépend de P0, car l'inventaire doit connaître les emplacements et
+  limites autorisés.
+- P2 dépend de P0 et P1, car les choix visuels, de contenu et de diffusion
+  doivent tenir compte des médias et de la stack réels.
+- P3 dépend de P2, car les fondations doivent implémenter les décisions
+  validées.
+- P4, P5, P6 et P7 peuvent être préparées en parallèle après P2 si leurs
+  contrats sont stables ; leurs intégrations restent coordonnées.
+- P8 intervient sur les composants intégrés et stables ; il ne doit pas
+  redéfinir leurs interfaces.
+- P9 peut répartir des audits spécialisés, mais les corrections doivent
+  être intégrées sans conflits de fichiers.
+- P10 contrôle l'ensemble et clôt le projet.
+
+Exemple de répartition possible après P2 :
+- Agent UI : tokens, navigation et accueil (P3-P4).
+- Agent Galerie : galerie et états de navigation (P5).
+- Agent Média : lecteur et intégration des sources (P6).
+- Agent Contenu : About, Contact et intégration éditoriale (P7).
+- Agent Motion : animations après stabilisation des composants (P8).
+- Agent QA : scénarios, tests et audits transversaux (P9-P10).
+
+L'agent principal reste responsable des contrats, de l'intégration et des
+arbitrages. Cette répartition n'autorise pas les agents secondaires à
+créer des fonctionnalités hors périmètre.
+
+======================================================================
+6. DOCUMENTATION À TENIR À JOUR
+======================================================================
+
+Réutiliser les fichiers existants si leur rôle est équivalent ; ne pas
+créer de doublons. La documentation de référence attendue est :
+
+- docs/portfolio/00_AUDIT.md
+- docs/portfolio/01_MASTER_BRIEF.md
+- docs/portfolio/02_VISUAL_DIRECTION.md
+- docs/portfolio/03_INFORMATION_ARCHITECTURE.md
+- docs/portfolio/04_VIDEO_INVENTORY.md
+- docs/portfolio/05_CONTENT_MODEL.md
+- docs/portfolio/06_MEDIA_PIPELINE.md
+- docs/portfolio/07_TECHNICAL_ARCHITECTURE.md
+- docs/portfolio/08_COMPONENT_CONTRACTS.md
+- docs/portfolio/09_ROADMAP.md
+- docs/portfolio/10_ACCEPTANCE_TESTS.md
+- docs/portfolio/11_DECISIONS_LOG.md
+- docs/portfolio/12_AGENT_TASKS.md
+
+Cette roadmap.txt est le plan de pilotage lisible à la racine. Le fichier
+09_ROADMAP.md doit rester son miroir opérationnel détaillé : phases,
+responsables, dépendances, statuts, preuves et blocages. En cas de mise à
+jour de l'un, synchroniser l'autre.
+
+À chaque étape importante :
+1. examiner le diff ;
+2. exécuter les tests concernés ;
+3. enregistrer les résultats ;
+4. mettre à jour les fichiers de suivi ;
+5. consigner les décisions structurantes ;
+6. indiquer le prochain travail autorisé.
+
+======================================================================
+7. DÉFINITION DE LA LIVRAISON
+======================================================================
+
+Le portfolio est livrable lorsque :
+- son identité et sa navigation sont cohérentes ;
+- les vidéos publiées sont réellement celles du créateur et leurs sources
+  fonctionnent ;
+- la galerie permet de découvrir les vidéos ;
+- le lecteur fonctionne avec des contrôles honnêtes ;
+- About et Contact ne contiennent que des informations confirmées ;
+- desktop, tablette et mobile ont été vérifiés ;
+- les comportements essentiels restent accessibles sans animation, sans
+  hover et sans WebGL ;
+- les performances média évitent de charger inutilement toute la collection ;
+- les tests et limites sont rapportés sans exagération ;
+- le code et la documentation sont dans un état maintenable.
+
+Le site n'a pas besoin d'intégrer une scène 3D pour être considéré comme
+réussi. Une galerie vidéo excellente, rapide, expressive et facile à
+utiliser vaut mieux qu'une expérience 3D spectaculaire mais fragile.
+
+Le site ne doit pas être considéré comme terminé si les vidéos réelles
+n'ont pas été intégrées, sauf si l'utilisateur a explicitement demandé
+une livraison de prototype sans contenu final.
+
+======================================================================
+8. PREMIÈRE ACTION À EXÉCUTER
+======================================================================
+
+L'agent principal doit commencer par P0 : auditer le dépôt réel et
+produire docs/portfolio/00_AUDIT.md.
+
+Il ne doit pas commencer par coder la galerie, installer une stack au
+hasard ou créer des projets techniques fictifs.
+
+Après P0, il poursuit P1 puis P2. Le développement commence seulement
+lorsque les décisions nécessaires sont documentées et cohérentes avec
+AGENTS.md.
+
+FIN DE LA ROADMAP

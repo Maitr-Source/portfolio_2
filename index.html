@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio audiovisuel — Mara Voss</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="container">
+    <nav aria-label="Navigation principale">
+      <a href="#" class="brand" data-section="home">Mara Voss</a>
+      <ul class="nav-links">
+        <li><a href="#" data-section="home">Accueil</a></li>
+        <li><a href="#" data-section="gallery">Galerie</a></li>
+        <li><a href="#" data-section="about">About</a></li>
+        <li><a href="#" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main container">
+    <section id="home" class="section" aria-labelledby="home-title">
+      <h1 id="home-title" class="text-mono">Portfolio audiovisuel</h1>
+      <p class="text-secondary">Vitrine de réalisations vidéo — montage, post-production, motion design.</p>
+
+      <section class="showreel" aria-labelledby="showreel-title">
+        <h2 id="showreel-title">Featured</h2>
+        <p class="text-mono text-secondary">Selected Work — 2026 Edition</p>
+        <button class="play-showreel" data-video="showreel" aria-label="Play Video">Play Video</button>
+        <img src="assets/stills/still-reel.jpg" alt="Poster du showreel Cards Combat" class="showreel-poster">
+      </section>
+    </section>
+
+    <section id="gallery" class="section hidden" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galerie</h2>
+      <p class="text-mono text-secondary">Découvrez l’ensemble des réalisations.</p>
+      <div class="gallery-grid" role="list" aria-label="Liste des vidéos">
+        <!-- Rempli par JS depuis data.js -->
+      </div>
+    </section>
+
+    <section id="detail" class="section hidden" aria-labelledby="detail-title">
+      <button class="back-to-gallery" aria-label="Retour à la galerie">← Retour à la galerie</button>
+      <h2 id="detail-title"></h2>
+      <div class="detail-meta text-mono text-secondary"></div>
+      <img class="detail-poster" alt="" src="">
+      <div class="detail-player" aria-label="Lecteur vidéo"></div>
+      <p class="detail-description"></p>
+    </section>
+
+    <section id="player" class="section hidden" aria-labelledby="player-title">
+      <button class="back-from-player" aria-label="Fermer le lecteur">← Fermer</button>
+      <h2 id="player-title"></h2>
+      <div class="player-container" aria-label="Lecteur vidéo"></div>
+    </section>
+
+    <section id="about" class="section hidden" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p class="text-secondary">Présentation personnelle courte.</p>
+    </section>
+
+    <section id="contact" class="section hidden" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="text-secondary">Coordonnées et liens.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="text-secondary small">© 2026 Mara Voss. Tous droits réservés.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
