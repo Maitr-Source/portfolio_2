@@ -41,7 +41,7 @@ Hiérarchie typographique stricte. Les titres occupent une place importante sans
 - Animations qui guident le regard ou clarifient une transition
 - Aucune animation permanente sans utilité
 - Pas de curseur custom qui réduit la clarté
-- Pas d'effets 3D qui empêchent de voir ou lancer les vidéos
+- Pas d'effets 3D qui empêchent de voir ou lancer les vidéos : la scène 3D doit rester secondaire à la lecture vidéo
 - Respect de `prefers-reduced-motion`
 - Nettoyage des timelines, triggers et listeners au démontage
 - Aucune animation ne bloque l'accès ou la lecture d'une vidéo

@@ -11,7 +11,7 @@
 | Agent UI / Art Direction | Composition, typographie, layout, navigation, responsive, identité visuelle |
 | Agent Video / Media | Intégration sources YouTube, lecteur, posters, chargement à la demande, états lecture/erreur |
 | Agent Gallery / Content | Modèle de données vidéo, ordre éditorial, aperçus, vues de détail |
-| Agent Motion / Immersion | Transitions, interactions, animations (3D optionnelle, exclue en v1) |
+| Agent Motion / Immersion | Transitions, interactions, animations (3D exigence de direction artistique avec fallback HTML/CSS) |
 | Agent QA / Accessibility | Scénarios de test, clavier, tactile, responsive, régressions, audits |
 
 ## 2. Missions initiales (après P2)
@@ -24,7 +24,7 @@
 | T-04 | P5 | Gallery | Galerie, sélection, précédent/suivant, états | index.html, style.css, app.js | data.js (structure) | Chaque vidéo accessible, pas de source inexistante |
 | T-05 | P6 | Video | Lecteur YouTube, contrôles, chargement à la demande, erreurs | app.js, style.css | data.js | Lecture/pause/volume/plein écran, pas de son auto, états gérés |
 | T-06 | P7 | Contenu | About, Contact, config éditoriale | index.html, style.css, data.js (CONFIG uniquement) | Vidéos originales | Aucune info inventée, liens fonctionnels |
-| T-07 | P8 | Motion | Transitions, apparitions, micro-interactions | style.css, app.js | 3D exclue | Animations utiles, pas de blocage, reduced motion |
+| T-07 | P8 | Motion | Transitions, apparitions, scène 3D avec panneaux vidéo, fallback HTML/CSS | style.css, app.js, css/3d.css, js/3d-scene.js | — | Scène 3D fonctionnelle avec fallback, reduced motion respecté, lecteur indépendant de la 3D |
 | T-08 | P9 | QA | Tests responsive, accessibilité, performance | Fichiers de test | Sources vidéo | Desktop/tablette/mobile vérifiés, clavier, focus, contraste |
 | T-09 | P10 | QA | Audit final, build, tests, rapport | Rapport final | — | Build réussit, tests exécutés, limites déclarées |
 

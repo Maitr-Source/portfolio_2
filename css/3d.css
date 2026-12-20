@@ -1,0 +1,193 @@
+/* ============================================================================
+   SCÈNE 3D — Prototype POC-3D
+   Environnement immersif avec panneaux vidéo en perspective.
+   Fallback 2D intégré si WebGL/CSS 3D indisponible ou prefers-reduced-motion.
+   ============================================================================ */
+
+.scene-3d {
+  position: relative;
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+  height: 100vh;
+  min-height: 600px;
+  background-color: #0B0B0C;
+  overflow: hidden;
+}
+
+.scene-3d__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--camera-rot-x, 12deg)) rotateY(var(--camera-rot-y, 0deg));
+  transition: transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scene-3d__panel {
+  position: absolute;
+  width: 320px;
+  height: 180px;
+  background-color: #171719;
+  border: 1px solid #303034;
+  border-radius: 6px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.scene-3d__panel:focus {
+  outline: 2px solid #E9E5DC;
+  outline-offset: 2px;
+}
+
+.scene-3d__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #1a1a1c;
+  display: block;
+}
+
+.scene-3d__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background: linear-gradient(transparent, rgba(11, 11, 12, 0.85));
+  color: #E9E5DC;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.scene-3d__meta {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  color: #929097;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.scene-3d__camera-hint {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: #929097;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.scene-3d__fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0B0B0C;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #E9E5DC;
+  padding: 2rem;
+}
+
+.scene-3d__fallback p {
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  line-height: 1.5;
+}
+
+.scene-3d__fallback button {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #E9E5DC;
+  color: #E9E5DC;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.scene-3d__fallback button:hover {
+  background-color: #E9E5DC;
+  color: #0B0B0C;
+}
+
+/* États d'activation du panel */
+.scene-3d__panel--active {
+  border-color: #E9E5DC;
+  box-shadow: 0 30px 60px rgba(233, 229, 220, 0.15);
+  z-index: 10;
+}
+
+/* Responsive mobile : désactive la 3D, passe en grille simple */
+@media (max-width: 768px) {
+  .scene-3d {
+    perspective: none;
+    height: auto;
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .scene-3d__stage {
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    padding-bottom: 2rem;
+  }
+
+  .scene-3d__panel {
+    position: static;
+    width: 100%;
+    max-width: 320px;
+    height: 180px;
+    transform: none !important;
+  }
+
+  .scene-3d__camera-hint {
+    display: none;
+  }
+}
+
+/* Mouvement réduit : désactive les transitions et la caméra interactive */
+@media (prefers-reduced-motion: reduce) {
+  .scene-3d__stage,
+  .scene-3d__panel {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .scene-3d__stage {
+    transform: rotateX(0deg) rotateY(0deg) !important;
+  }
+
+  .scene-3d__panel {
+    position: static;
+    width: 100%;
+    max-width: 320px;
+    height: 180px;
+    margin: 1rem auto;
+    transform: none !important;
+  }
+
+  .scene-3d__camera-hint {
+    display: none;
+  }
+}
+
+/* Nouveaux tokens utilitaires pour la 3D */
+:root {
+  --scene-3d-perspective: 1200px;
+  --scene-3d-panel-width: 320px;
+  --scene-3d-panel-height: 180px;
+  --scene-3d-camera-distance: 800px;
+}

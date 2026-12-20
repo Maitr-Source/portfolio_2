@@ -19,7 +19,7 @@ Justification :
 - Proche du repo de référence autorisé (qui utilise déjà cette stack)
 - Respecte AGENTS.md : pas de Three.js, GSAP, Lenis ajoutés sans justification réelle
 
-La 3D est optionnelle et exclue pour cette première version (la galerie vidéo suffit à mettre en valeur les contenus).
+La 3D constitue une exigence de direction artistique pour la scène d'accueil. Une étude comparative CSS 3D / WebGL natif / Three.js doit être réalisée avant toute intégration. Three.js peut être retenu sous réserve de justification et d'autorisation explicite. WebGPU ne doit jamais être obligatoire.
 
 ## 3. Architecture des modules
 

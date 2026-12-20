@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio audiovisuel — Mara Voss</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/3d.css">
 </head>
 <body>
   <header class="container">
@@ -27,15 +28,24 @@
       <section class="showreel" aria-labelledby="showreel-title">
         <h2 id="showreel-title">Featured</h2>
         <p class="text-mono text-secondary">Selected Work — 2026 Edition</p>
-        <button class="play-showreel" data-video="showreel" aria-label="Play Video">Play Video</button>
-        <img src="assets/stills/still-reel.jpg" alt="Poster du showreel Cards Combat" class="showreel-poster">
+
+        <div class="scene-3d" aria-label="Scène immersive des réalisations">
+          <div class="scene-3d__camera-hint">Glisser pour faire pivoter · Roulette pour zoomer</div>
+          <div class="scene-3d__stage"></div>
+          <div class="scene-3d__fallback"></div>
+        </div>
+
+        <p class="text-mono text-secondary" style="margin-top:1rem;">
+          Sélectionnez une réalisation pour ouvrir sa fiche détaillée.
+        </p>
       </section>
     </section>
 
     <section id="gallery" class="section hidden" aria-labelledby="gallery-title">
       <h2 id="gallery-title">Galerie</h2>
       <p class="text-mono text-secondary">Découvrez l’ensemble des réalisations.</p>
-      <div class="gallery-grid" role="list" aria-label="Liste des vidéos">
+      <div class="gallery-featured" aria-label="Réalisation mise en avant"></div>
+      <div class="gallery-projects" aria-label="Autres réalisations" role="list">
         <!-- Rempli par JS depuis data.js -->
       </div>
     </section>
@@ -73,5 +83,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/3d-scene.js"></script>
 </body>
 </html>

@@ -168,8 +168,7 @@ footer {
 }
 
 /* Détails et lecteur */
-.detail-poster,
-.player-container {
+.detail-poster {
   width: 100%;
   max-width: 800px;
   height: 450px;
@@ -177,6 +176,29 @@ footer {
   background-color: #000;
   border-radius: var(--radius);
   margin: var(--space-md) 0;
+}
+
+.player-container {
+  width: 100%;
+  max-width: 800px;
+  background-color: #000;
+  border-radius: var(--radius);
+  margin: var(--space-md) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-container.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.player-container.ratio-9-16 {
+  aspect-ratio: 9 / 16;
+}
+
+.player-container.ratio-1-1 {
+  aspect-ratio: 1 / 1;
 }
 
 .player-container iframe {
@@ -230,10 +252,41 @@ footer {
 }
 
 /* Galerie */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+.gallery-featured {
+  margin-bottom: var(--space-xl);
+}
+
+.gallery-featured .gallery-card {
+  height: 420px;
+}
+
+.gallery-projects {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-lg);
+}
+
+.gallery-ribbon {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  scrollbar-width: thin;
+}
+
+.gallery-ribbon::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-ribbon::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: var(--radius);
+}
+
+.gallery-ribbon .gallery-card {
+  flex: 0 0 auto;
+  width: 260px;
+  height: 200px;
 }
 
 .gallery-card {
@@ -242,6 +295,9 @@ footer {
   border-radius: var(--radius);
   overflow: hidden;
   background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
 }
 
 .gallery-card:focus {
@@ -251,18 +307,22 @@ footer {
 
 .card-poster {
   width: 100%;
-  height: 180px;
+  height: 100%;
   object-fit: cover;
   background-color: #1a1a1c;
+  display: block;
 }
 
 .card-info {
   padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
 .card-title {
   font-size: 1rem;
-  margin-bottom: var(--space-xs);
+  margin: 0;
 }
 
 .card-meta,
@@ -366,9 +426,13 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--space-md);
+  .gallery-featured .gallery-card {
+    height: 300px;
+  }
+
+  .gallery-ribbon .gallery-card {
+    width: 220px;
+    height: 160px;
   }
 
   .card-poster {

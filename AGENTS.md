@@ -395,8 +395,9 @@ Ne pas ajouter Three.js, GSAP, Lenis ou une autre bibliothèque uniquement parce
 
 ### 3D et immersion
 
-La 3D est un moyen de présentation optionnel, pas l'objectif du produit.
+La 3D constitue une exigence de direction artistique pour la scène d'accueil du portfolio. Elle doit mettre en valeur les réalisations vidéo sans jamais entraver leur lecture.
 
+- La scène 3D est un moyen de présentation immersif, pas l'objectif du produit en soi.
 - N'utiliser Three.js ou une technologie 3D que si elle améliore réellement l'exploration ou la mise en scène des vidéos.
 - Le visiteur doit toujours pouvoir accéder aux vidéos sans charger la scène 3D.
 - Utiliser WebGL comme solution de compatibilité si une scène 3D est retenue.

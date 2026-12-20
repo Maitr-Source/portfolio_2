@@ -325,7 +325,7 @@ Critères de sortie :
 -----------------------------------------------------------------------
 PHASE 4 — INTERFACE ÉDITORIALE ET ACCUEIL
 Statut : NOT_STARTED
-Dépendances : P3 VERIFIED
+Dépendances : P3 VERIFIED et POC-3D VERIFIED
 Objectif : créer une première expérience visuelle cohérente.
 -----------------------------------------------------------------------
 
@@ -355,7 +355,7 @@ Critères de sortie :
 -----------------------------------------------------------------------
 PHASE 5 — GALERIE VIDÉO ET NAVIGATION
 Statut : NOT_STARTED
-Dépendances : P3 VERIFIED et contrats de P2 VERIFIED ; P4 recommandé
+Dépendances : P3 VERIFIED, POC-3D VERIFIED et contrats de P2 VERIFIED ; P4 recommandé
 Objectif : rendre les vidéos faciles à découvrir et à sélectionner.
 -----------------------------------------------------------------------
 
@@ -449,38 +449,35 @@ Critères de sortie :
 -----------------------------------------------------------------------
 PHASE 8 — MOTION DESIGN ET EXPÉRIENCE IMMERSIVE
 Statut : NOT_STARTED
-Dépendances : P4, P5 et P6 VERIFIED pour les zones concernées
-Objectif : donner une identité distinctive sans nuire au visionnage.
+Dépendances : P4, P5 et P6 VERIFIED pour les zones concernées ; POC-3D VERIFIED
+Objectif : intégrer la scène 3D comme exigence de direction artistique pour la page d'accueil, sans nuire au visionnage.
 -----------------------------------------------------------------------
 
 Travaux :
-1. Ajouter les transitions de navigation définies dans la direction
-   artistique.
+1. Ajouter les transitions de navigation définies dans la direction artistique.
 2. Travailler les apparitions, déplacements et micro-interactions.
 3. Animer les changements de sélection de la galerie.
 4. Ajouter les aperçus au survol uniquement sur les appareils adaptés.
-5. Étudier une scène immersive ou une mise en perspective si elle apporte
-   une valeur réelle à l'exploration des vidéos.
-6. Si Three.js est retenu, isoler la scène du lecteur et des données,
-   prévoir un fallback et nettoyer les ressources GPU.
+5. Intégrer la scène 3D avec panneaux vidéo spatialisés, perspective, caméra interactive et animations.
+6. Isoler la scène 3D du lecteur et des données, prévoir un fallback HTML/CSS complet et nettoyer les ressources GPU.
 7. Synchroniser les animations sans dupliquer les systèmes de contrôle.
 8. Respecter prefers-reduced-motion.
+9. Vérifier que le lecteur vidéo fonctionne indépendamment de la scène 3D.
 
 Livrables :
 - animations et transitions ;
-- expérience immersive éventuelle ;
-- fallback et comportement réduit.
+- scène 3D avec panneaux vidéo spatialisés (exigence de direction artistique) ;
+- fallback HTML/CSS complet et comportement réduit.
 
 Critères de sortie :
 - chaque animation sert la hiérarchie, la découverte ou le feedback ;
 - aucune animation ne bloque l'accès ou la lecture d'une vidéo ;
-- le site demeure utilisable sans 3D ;
-- aucune fuite de ressources ou listener liée aux animations n'est
-  identifiée lors des tests réalisés ;
-- la réduction du mouvement fonctionne.
+- le site demeure utilisable sans 3D (fallback fonctionnel) ;
+- aucune fuite de ressources ou listener liée aux animations n'est identifiée lors des tests réalisés ;
+- la réduction du mouvement fonctionne ;
+- le lecteur vidéo fonctionne indépendamment de la scène 3D.
 
-RÈGLE : cette phase ne doit pas retarder la réalisation du lecteur ni
-conditionner la galerie à une technologie 3D.
+RÈGLE : cette phase ne doit pas retarder la réalisation du lecteur ni conditionner la galerie à une technologie 3D. La scène 3D est une exigence de direction artistique, mais la lecture vidéo doit rester accessible sans elle.
 
 -----------------------------------------------------------------------
 PHASE 9 — RESPONSIVE, ACCESSIBILITÉ ET PERFORMANCE
@@ -561,7 +558,7 @@ Critères de sortie :
 ======================================================================
 
 Séquence principale :
-P0 -> P1 -> P2 -> P3 -> P4/P5/P6/P7 -> P8 -> P9 -> P10
+P0 -> P1 -> P2 -> P3 -> POC-3D -> P4/P5/P6/P7 -> P8 -> P9 -> P10
 
 Précisions :
 - P1 dépend de P0, car l'inventaire doit connaître les emplacements et
@@ -642,9 +639,10 @@ Le portfolio est livrable lorsque :
 - les tests et limites sont rapportés sans exagération ;
 - le code et la documentation sont dans un état maintenable.
 
-Le site n'a pas besoin d'intégrer une scène 3D pour être considéré comme
-réussi. Une galerie vidéo excellente, rapide, expressive et facile à
-utiliser vaut mieux qu'une expérience 3D spectaculaire mais fragile.
+Le site doit intégrer une scène 3D comme exigence de direction artistique
+pour la page d'accueil. La scène 3D doit mettre en valeur les réalisations
+vidéo sans jamais entraver leur lecture. Un fallback HTML/CSS complet doit
+être prévu pour les appareils ne supportant pas la 3D.
 
 Le site ne doit pas être considéré comme terminé si les vidéos réelles
 n'ont pas été intégrées, sauf si l'utilisateur a explicitement demandé

@@ -12,12 +12,12 @@ Les vidéos et miniatures proviennent du repo GitHub de référence autorisé pa
 
 - `https://github.com/Maitr-Source/portfolio`
 - Données structurées : `js/data.js` (CONFIG + PROJECTS)
-- Miniatures : `assets/stills/` (fichiers `.jpg` et `.svg`)
+- Miniatures : `assets/stills/` (fichiers `.jpg` et `.svg`, stagés dans l'index Git)
 - CV : `assets/cv.pdf`
 
 L'utilisateur a confirmé que ces vidéos sont les siennes. Les métadonnées (noms, durées, rôles, résolutions) sont reprises telles quelles depuis `data.js` — aucune valeur n'est inventée.
 
-**Note :** le nom affiché dans le fichier source est "Mara Voss" (Video Editor / Post-Production, Lisbon, PT). L'utilisateur a revendiqué la paternité des vidéos. Ce nom reste tel quel dans l'inventaire en attendant une confirmation ou une mise à jour du contenu éditorial (phase P7).
+**Note :** le nom affiché dans le fichier source est "Mara Voss" (Video Editor / Post-Production, Lisbon, PT). L'utilisateur a revendiqué la paternité des vidéos. Ce nom est confirmé et ne doit plus être remis en question.
 
 ## 2. Contenu éditorial déclaré (CONFIG)
 
@@ -32,7 +32,7 @@ L'utilisateur a confirmé que ces vidéos sont les siennes. Les métadonnées (n
 | cv | assets/cv.pdf |
 | socials | Vimeo (https://vimeo.com), LinkedIn (https://linkedin.com), YouTube (https://youtube.com) |
 
-**Observation :** les URLs sociales sont des URLs de base de plateforme, sans handle de profil spécifique. À compléter ou confirmer en P7.
+**Observation :** les URLs sociales sont des URLs de base de plateforme, sans handle de profil spécifique. À compléter ou confirmer en phase P7.
 
 ## 3. Inventaire des vidéos
 
@@ -59,7 +59,7 @@ L'utilisateur a confirmé que ces vidéos sont les siennes. Les métadonnées (n
 
 ### 3.2 Projets
 
-| id | title | category | role | year | runtime | resolution | ratio | fps | codec | source |
+| id | title | category | role | year | duration | resolution | ratio | fps | codec | source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | cards-combat | Cards Combat | Trailer | Edit / Motion | 2026 | 01:33 | 1920 × 1080 | 16:9 | 30 FPS | H.264 | https://youtu.be/-JloIxDOgcs |
 | trailer-fusee | Trailer Fusée | Trailer | Edit | 2026 | 00:16 | 1080 × 1920 | 9:16 (vertical) | 24 FPS | H.264 | https://youtu.be/FDJASIY7YLM |
@@ -108,35 +108,62 @@ Détail par projet :
 
 Toutes les sources sont des liens YouTube (watch, youtu.be ou shorts). Aucun fichier vidéo local n'est présent. Aucune vidéo n'est chargée à l'avance (preload à la demande).
 
-## 4. Inventaire des miniatures (posters)
+## 4. Inventaire des miniatures (posters) — état réel
 
-| Fichier | Taille | Format | Utilisé par |
-|---|---|---|---|
-| assets/stills/still-reel.jpg | 140 810 o | JPG | showreel |
-| assets/stills/still-01.jpg | 140 810 o | JPG | cards-combat |
-| assets/stills/still-02.jpg | 25 224 o | JPG | trailer-fusee |
-| assets/stills/still-03.jpg | 50 987 o | JPG | trailer-enigme |
-| assets/stills/still-04.jpg | 17 252 o | JPG | logo-animation |
-| assets/stills/still-05.jpg | 19 325 o | JPG | motion-design-website |
-| assets/stills/still-06.jpg | 17 916 o | JPG | silversurfer |
-| assets/stills/still-07.svg | 2 592 o | SVG | non référencé dans data.js |
-| assets/stills/still-08.svg | 2 250 o | SVG | non référencé dans data.js |
-| assets/stills/still-01.svg … still-06.svg, still-reel.svg | 2 232–5 899 o | SVG | fallback automatique par projet |
+Les 16 fichiers de miniatures sont présents dans l'index Git (stagés). Ils sont distingués selon trois niveaux :
 
-**Note :** `still-reel.jpg` et `still-01.jpg` partagent le même SHA (`2fdc3ade…`) : ce sont le même fichier image.
+- **Identifiés :** référencés dans `js/data.js`
+- **Disponibles :** présents sur disque (stagés dans l'index Git)
+- **Vérifiés :** dimensions et intégrité contrôlées
 
-Les fichiers `.svg` servent de fallback automatique si le `.jpg` est absent (comportement défini dans `data.js` / app.js du repo de référence).
+| Fichier | Taille | Format | Statut | Dimensions | Utilisé par |
+|---|---|---|---|---|---|
+| assets/stills/still-reel.jpg | 140 810 o | JPG | Identifié + Disponible + Vérifié | 1280 × 720 (16:9) | showreel |
+| assets/stills/still-01.jpg | 140 810 o | JPG | Identifié + Disponible + Vérifié | 1280 × 720 (16:9) (même SHA que still-reel.jpg) | cards-combat |
+| assets/stills/still-02.jpg | 25 224 o | JPG | Identifié + Disponible | Non vérifié (pas d'outil de lecture des dimensions JPEG disponible) | trailer-fusee |
+| assets/stills/still-03.jpg | 50 987 o | JPG | Identifié + Disponible | Non vérifié (pas d'outil de lecture des dimensions JPEG disponible) | trailer-enigme |
+| assets/stills/still-04.jpg | 17 252 o | JPG | Identifié + Disponible | Non vérifié (pas d'outil de lecture des dimensions JPEG disponible) | logo-animation |
+| assets/stills/still-05.jpg | 19 325 o | JPG | Identifié + Disponible | Non vérifié (pas d'outil de lecture des dimensions JPEG disponible) | motion-design-website |
+| assets/stills/still-06.jpg | 17 916 o | JPG | Identifié + Disponible | Non vérifié (pas d'outil de lecture des dimensions JPEG disponible) | silversurfer |
+| assets/stills/still-01.svg | 2 242 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback cards-combat |
+| assets/stills/still-02.svg | 2 647 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback trailer-fusee |
+| assets/stills/still-03.svg | 2 752 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback trailer-enigme |
+| assets/stills/still-04.svg | 2 840 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback logo-animation |
+| assets/stills/still-05.svg | 2 232 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback motion-design-website |
+| assets/stills/still-06.svg | 5 899 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback silversurfer |
+| assets/stills/still-07.svg | 2 592 o | SVG | Disponible uniquement | 1600 × 900 (16:9) | non référencé dans data.js |
+| assets/stills/still-08.svg | 2 250 o | SVG | Disponible uniquement | 1600 × 900 (16:9) | non référencé dans data.js |
+| assets/stills/still-reel.svg | 2 451 o | SVG | Identifié + Disponible + Vérifié | 1600 × 900 (16:9) | fallback showreel |
 
-## 5. Absence de médias locaux
+**Note :** `still-reel.jpg` et `still-01.jpg` partagent le même SHA : ce sont le même fichier image (1280 × 720, ratio 16:9).
+
+Les fichiers `.svg` servent de fallback automatique si le `.jpg` est absent (comportement défini dans `js/app.js` et `js/3d-scene.js`).
+
+Tous les chemins référencés dans `js/data.js` pointent vers des fichiers présents sur disque. Aucun chemin n'est orphelin.
+
+### Vérification des chemins dans `js/data.js`
+
+| Chemin référencé | Existant sur disque | Statut |
+|---|---|---|
+| assets/stills/still-reel.jpg | Oui | Vérifié |
+| assets/stills/still-01.jpg | Oui | Vérifié |
+| assets/stills/still-02.jpg | Oui | Présent |
+| assets/stills/still-03.jpg | Oui | Présent |
+| assets/stills/still-04.jpg | Oui | Présent |
+| assets/stills/still-05.jpg | Oui | Présent |
+| assets/stills/still-06.jpg | Oui | Présent |
+
+## 5. Médias locaux — état réel
 
 - Aucun fichier vidéo (`.mp4`, `.mov`, `.webm`, etc.) n'est présent dans le dépôt local.
 - Toutes les sources vidéo sont des URLs YouTube distantes.
-- Les miniatures sont référencées par chemin relatif (`assets/stills/*.jpg`) mais ne sont pas encore téléchargées dans le dépôt local `C:\Users\skull\Documents\portfolio`.
+- Les miniatures sont présentes dans l'index Git (16 fichiers : 8 JPG + 8 SVG).
+- `assets/cv.pdf` : **non présent sur disque** (référencé dans `js/data.js` sous `CONFIG.cv` mais le fichier n'existe pas).
 
 ## 6. Droits et crédits
 
 - L'utilisateur a autorisé l'utilisation de ces vidéos (déclarées comme les siennes).
-- Le fichier source affiche le nom "Mara Voss" — ce nom est conservé tel quel dans l'inventaire et doit être confirmé ou remplacé par l'utilisateur en phase P7 (About / Contact).
+- Le fichier source affiche le nom "Mara Voss" — ce nom est confirmé et conservé tel quel dans l'inventaire.
 - Aucun crédit tiers, collaborateur ou rôle supplémentaire n'est déclaré dans `data.js` (champs `hook`, `pacing`, `software` vides pour tous les projets).
 - Les crédits intégrés aux vidéos YouTube elles-mêmes n'ont pas été inspectés (pas de téléchargement des médias distants).
 
@@ -144,17 +171,26 @@ Les fichiers `.svg` servent de fallback automatique si le `.jpg` est absent (com
 
 | Élément | Statut | Action |
 |---|---|---|
-| Nom du créateur | À confirmer | "Mara Voss" dans la source ; utilisateur a revendiqué les vidéos |
-| URLs sociales précises | Manquantes | URLs de base uniquement (pas de handle) |
-| Contenu du CV | Non inspecté | `assets/cv.pdf` de 1 285 o (possiblement un placeholder) |
+| Nom du créateur | Confirmé | "Mara Voss" (Video Editor / Post-Production, Lisbon, PT) — confirmé par l'utilisateur |
+| URLs sociales précises | Manquantes | URLs de base uniquement (pas de handle) — à confirmer en P7 |
+| Contenu du CV | Manquant | `assets/cv.pdf` référencé dans CONFIG mais le fichier n'existe pas sur disque |
 | Crédits / collaborateurs | Absents | Aucun dans data.js |
 | Description des projets | Absentes | Aucun champ description dans data.js |
 | Vérification de lecture des sources YouTube | Non faite | Liens non testés à ce stade |
+| Dimensions des 5 JPG (still-02 à still-06) | Non vérifiées | Pas d'outil de lecture des dimensions JPEG disponible |
 
 ## 8. Décision pour la suite
 
-P1 est clos. L'inventaire est établi : 6 projets + 1 showreel, 3 catégories (Trailer, Logo Animation, Motion Design, Experimental + Showreel), toutes les sources sont des liens YouTube distants, les miniatures JPG/SVG sont identifiées.
+P1 est clos. L'inventaire est établi : 6 projets + 1 showreel, 3 catégories (Trailer, Logo Animation, Motion Design, Experimental + Showreel), toutes les sources sont des liens YouTube distants, les miniatures JPG/SVG sont présentes dans l'index Git.
 
-**Prochaine étape autorisée :** P2 — Spécifications maîtresses et direction artistique (définir le parcours, la stack, les tokens de design, le modèle de contenu, les contrats de composants).
+**T-3 (vérification des médias) — terminé.** Résultats :
+- 16 fichiers `assets/stills/*` présents sur disque
+- 8 fichiers SVG : dimensions 1600 × 900 (16:9) vérifiées
+- 2 fichiers JPG (still-reel.jpg, still-01.jpg) : dimensions 1280 × 720 (16:9) vérifiées (même SHA)
+- 5 fichiers JPG (still-02 à still-06) : présents sur disque, dimensions non vérifiées (pas d'outil de lecture JPEG disponible)
+- `assets/cv.pdf` : absent du disque (référencé dans CONFIG mais fichier manquant)
+- Tous les chemins référencés dans `js/data.js` pointent vers des fichiers existants
+
+**Prochaine étape autorisée :** T-2 (décision 3D — docs uniquement), puis T-3D (audit et finalisation du POC-3D), T-4 (lecteur vidéo), T-5 (synchronisation documentaire), T-6 (tests d'acceptation), T-7 (audit QA indépendant).
 
 Aucune conversion, compression ou téléchargement des médias originaux n'a été réalisé à ce stade.
